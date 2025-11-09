@@ -1,0 +1,81 @@
+
+n = int(input("Enter number of locations: "))
+
+
+locations = []
+print("Enter location names:")
+for i in range(n):
+    loc = input().strip()
+    locations.append(loc)
+
+
+index = {}
+for i in range(n):
+    index[locations[i]] = i
+
+
+adj_matrix = []
+for i in range(n):
+    row = []
+    for j in range(n):
+        row.append(0)
+    adj_matrix.append(row)
+
+
+adj_list = {}
+for i in range(n):
+    adj_list[locations[i]] = []
+
+
+e = int(input("Enter number of connections/routes: "))
+print("Enter connections (format: location1 location2):")
+for i in range(e):
+    n1, n2 = input().split()
+    i1 = index[n1]
+    i2 = index[n2]
+    
+    adj_matrix[i1][i2] = 1
+    adj_matrix[i2][i1] = 1
+    adj_list[n1].append(n2)
+    adj_list[n2].append(n1)
+
+
+def dfs_matrix(matrix, curr, visited, locations):
+    print(locations[curr], end=" ")
+    visited[curr] = True
+    for i in range(len(matrix)):
+        if matrix[curr][i] == 1 and not visited[i]:
+            dfs_matrix(matrix, i, visited, locations)
+
+
+def bfs(adj_list, start):
+    visited = {}
+    for loc in adj_list:
+        visited[loc] = False
+    queue = []  
+    queue.append(start)
+    visited[start] = True
+
+    while len(queue) > 0:
+        node = queue[0]   
+        queue = queue[1:]   
+        print(node, end=" ")
+        neighbors = adj_list[node]
+        for i in range(len(neighbors)):
+            neighbor = neighbors[i]
+            if not visited[neighbor]:
+                visited[neighbor] = True
+                queue.append(neighbor)
+
+
+start_node = input("Enter start location: ").strip()
+
+print("\nDFS traversal starting from", start_node + ":")
+visited_dfs = []
+for i in range(n):
+    visited_dfs.append(False)
+dfs_matrix(adj_matrix, index[start_node], visited_dfs, locations)
+
+
+print("\nBFS traversal starting from", start_node + ":")
+bfs(adj_list, start_node)

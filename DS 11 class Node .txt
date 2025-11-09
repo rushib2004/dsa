@@ -1,0 +1,59 @@
+class Node:
+ def _init_(self, val):
+  self.val = val
+  self.left = None
+  self.right = None
+def is_operator(c):
+ return c in "+-*/"
+def construct_tree(prefix):
+ stack = []
+ 
+ for ch in prefix[::-1]:
+  if not is_operator(ch):
+ 
+   stack.append(Node(ch))
+  else:
+ 
+   if len(stack) < 2:
+    print("Invalid prefix expression! Not enough operands.")
+  return None
+ left = stack.pop()
+ right = stack.pop()
+ node = Node(ch)
+ node.left = left
+ node.right = right
+ stack.append(node)
+ 
+ if len(stack) != 1:
+  print("Invalid prefix expression! Too many operands.")
+  return None
+ return stack.pop()
+def postorder_non_recursive(root):
+ if root is None:
+  return
+ stack1 = [root]
+ stack2 = []
+ 
+ while stack1:
+  node = stack1.pop()
+ stack2.append(node)
+
+ if node.left:
+  stack1.append(node.left)
+ if node.right:
+  stack1.append(node.right)
+ 
+ while stack2:
+  print(stack2.pop().val, end=' ')
+ print()
+def delete_tree(root):
+ 
+ return None
+
+prefix_exp = input("Enter prefix expression: ").strip()
+root = construct_tree(prefix_exp)
+if root:
+ print("Post-order traversal (non-recursive):")
+ postorder_non_recursive(root)
+ root = delete_tree(root)
+ print("Tree deleted.")
